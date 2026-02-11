@@ -53,5 +53,46 @@
     "id": 1770850353263,
     "status": "pending",
     "createdAt": "2026-02-11T22:52:33.263Z"
+  },
+  {
+    "items": [
+      {
+        "id": 1,
+        "name": "Hamburguesa Clásica",
+        "description": "Carne de res 150g, lechuga, tomate, queso cheddar y salsa de la casa.",
+        "price": 12.5,
+        "category": "Hamburguesas",
+        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80",
+        "quantity": 1
+      },
+      {
+        "id": 5,
+        "name": "Aros de Cebolla",
+        "description": "Aros de cebolla empanizados con salsa ranch.",
+        "price": 6.5,
+        "category": "Acompañamientos",
+        "image": "https://images.unsplash.com/photo-1639024471283-03518883512d?auto=format&fit=crop&w=800&q=80",
+        "quantity": 1
+      },
+      {
+        "id": 7,
+        "name": "Refresco de Cola",
+        "description": "Bebida gasificada 500ml.",
+        "price": 2.5,
+        "category": "Bebidas",
+        "image": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=80",
+        "quantity": 1
+      }
+    ],
+    "total": 21.5,
+    "customer": {
+      "name": "Pipelon",
+      "phone": null,
+      "notes": null
+    },
+    "tableId": "9",
+    "id": 1770852637723,
+    "status": "pending",
+    "createdAt": "2026-02-11T23:30:37.723Z"
   }
 ]

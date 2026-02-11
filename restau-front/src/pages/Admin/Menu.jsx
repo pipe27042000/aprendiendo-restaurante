@@ -12,8 +12,8 @@ const AdminMenu = () => {
 
     const fetchData = () => {
         Promise.all([
-            fetch('http://localhost:3001/api/menu').then(res => res.json()),
-            fetch('http://localhost:3001/api/menu/categories').then(res => res.json())
+            fetch(`${import.meta.env.VITE_API_URL}/api/menu`).then(res => res.json()),
+            fetch(`${import.meta.env.VITE_API_URL}/api/menu/categories`).then(res => res.json())
         ]).then(([menu, cats]) => {
             setMenuItems(menu);
             setCategories(cats);
@@ -25,7 +25,7 @@ const AdminMenu = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        const url = editItem ? `http://localhost:3001/api/menu/${editItem.id}` : 'http://localhost:3001/api/menu';
+        const url = editItem ? `${import.meta.env.VITE_API_URL}/api/menu/${editItem.id}` : `${import.meta.env.VITE_API_URL}/api/menu`;
         const method = editItem ? 'PUT' : 'POST';
 
         fetch(url, {
@@ -51,7 +51,7 @@ const AdminMenu = () => {
 
     const handleDelete = (id) => {
         if (window.confirm('¿Eliminar este plato?')) {
-            fetch(`http://localhost:3001/api/menu/${id}`, { method: 'DELETE' }).then(() => {
+            fetch(`${import.meta.env.VITE_API_URL}/api/menu/${id}`, { method: 'DELETE' }).then(() => {
                 addToast('Plato eliminado 🗑️');
                 fetchData();
             });

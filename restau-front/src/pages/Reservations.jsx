@@ -12,7 +12,7 @@ const Reservations = () => {
             return;
         }
 
-        fetch('http://localhost:3001/api/reservations', {
+        fetch(`${import.meta.env.VITE_API_URL}/api/reservations`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(form)

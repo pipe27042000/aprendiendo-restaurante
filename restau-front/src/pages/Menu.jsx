@@ -9,8 +9,8 @@ const Menu = () => {
 
     useEffect(() => {
         Promise.all([
-            fetch('http://localhost:3001/api/menu').then(res => res.json()),
-            fetch('http://localhost:3001/api/menu/categories').then(res => res.json())
+            fetch(`${import.meta.env.VITE_API_URL}/api/menu`).then(res => res.json()),
+            fetch(`${import.meta.env.VITE_API_URL}/api/menu/categories`).then(res => res.json())
         ]).then(([menu, cats]) => {
             setMenuItems(menu);
             setCategories(['Todos', ...cats]);

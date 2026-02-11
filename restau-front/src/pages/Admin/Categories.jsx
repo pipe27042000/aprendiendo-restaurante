@@ -8,7 +8,7 @@ const AdminCategories = () => {
     const { addToast } = useToast();
 
     const fetchCategories = () => {
-        fetch('http://localhost:3001/api/menu/categories')
+        fetch(`${import.meta.env.VITE_API_URL}/api/menu/categories`)
             .then(res => res.json())
             .then(data => { setCategories(data); setLoading(false); });
     };
@@ -19,7 +19,7 @@ const AdminCategories = () => {
         e.preventDefault();
         if (!newCategory.trim()) return;
 
-        fetch('http://localhost:3001/api/menu/categories', {
+        fetch(`${import.meta.env.VITE_API_URL}/api/menu/categories`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ name: newCategory.trim() })
@@ -34,7 +34,7 @@ const AdminCategories = () => {
 
     const handleDelete = (name) => {
         if (window.confirm(`¿Eliminar categoría "${name}"?`)) {
-            fetch(`http://localhost:3001/api/menu/categories/${encodeURIComponent(name)}`, { method: 'DELETE' }).then(() => {
+            fetch(`${import.meta.env.VITE_API_URL}/api/menu/categories/${encodeURIComponent(name)}`, { method: 'DELETE' }).then(() => {
                 addToast('Categoría eliminada 🗑️');
                 fetchCategories();
             });

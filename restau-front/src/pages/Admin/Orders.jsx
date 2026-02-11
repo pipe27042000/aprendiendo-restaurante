@@ -10,8 +10,8 @@ const AdminOrders = () => {
 
     const fetchData = () => {
         Promise.all([
-            fetch('http://localhost:3001/api/orders').then(res => res.json()),
-            fetch('http://localhost:3001/api/tables').then(res => res.json())
+            fetch(`${import.meta.env.VITE_API_URL}/api/orders`).then(res => res.json()),
+            fetch(`${import.meta.env.VITE_API_URL}/api/tables`).then(res => res.json())
         ]).then(([ordersData, tablesData]) => {
             setOrders(ordersData.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)));
             setTables(tablesData);
@@ -26,7 +26,7 @@ const AdminOrders = () => {
     }, []);
 
     const handleStatusChange = (id, status) => {
-        fetch(`http://localhost:3001/api/orders/${id}/status`, {
+        fetch(`${import.meta.env.VITE_API_URL}/api/orders/${id}/status`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ status })

@@ -7,8 +7,8 @@ const AdminReservations = () => {
 
     const fetchData = () => {
         Promise.all([
-            fetch('http://localhost:3001/api/reservations').then(res => res.json()),
-            fetch('http://localhost:3001/api/tables').then(res => res.json())
+            fetch(`${import.meta.env.VITE_API_URL}/api/reservations`).then(res => res.json()),
+            fetch(`${import.meta.env.VITE_API_URL}/api/tables`).then(res => res.json())
         ]).then(([resData, tablesData]) => {
             setReservations(Array.isArray(resData) ? resData.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)) : []);
             setTables(tablesData);
@@ -19,7 +19,7 @@ const AdminReservations = () => {
     useEffect(() => { fetchData(); }, []);
 
     const handleStatus = (id, status, tableId) => {
-        fetch(`http://localhost:3001/api/reservations/${id}/status`, {
+        fetch(`${import.meta.env.VITE_API_URL}/api/reservations/${id}/status`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ status, tableId })

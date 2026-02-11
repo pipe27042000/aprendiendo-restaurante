@@ -10,10 +10,10 @@ const AdminDashboard = () => {
 
     const fetchData = () => {
         Promise.all([
-            fetch('http://localhost:3001/api/orders').then(res => res.json()),
-            fetch('http://localhost:3001/api/menu').then(res => res.json()),
-            fetch('http://localhost:3001/api/reservations').then(res => res.json()),
-            fetch('http://localhost:3001/api/tables').then(res => res.json())
+            fetch(`${import.meta.env.VITE_API_URL}/api/orders`).then(res => res.json()),
+            fetch(`${import.meta.env.VITE_API_URL}/api/menu`).then(res => res.json()),
+            fetch(`${import.meta.env.VITE_API_URL}/api/reservations`).then(res => res.json()),
+            fetch(`${import.meta.env.VITE_API_URL}/api/tables`).then(res => res.json())
         ]).then(([ordersData, menu, resData, tablesData]) => {
             setOrders(ordersData.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)));
             setMenuItems(menu);

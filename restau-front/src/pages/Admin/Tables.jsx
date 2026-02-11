@@ -9,9 +9,9 @@ const AdminTables = () => {
 
     const fetchData = () => {
         Promise.all([
-            fetch('http://localhost:3001/api/tables').then(res => res.json()),
-            fetch('http://localhost:3001/api/reservations').then(res => res.json()),
-            fetch('http://localhost:3001/api/orders').then(res => res.json())
+            fetch(`${import.meta.env.VITE_API_URL}/api/tables`).then(res => res.json()),
+            fetch(`${import.meta.env.VITE_API_URL}/api/reservations`).then(res => res.json()),
+            fetch(`${import.meta.env.VITE_API_URL}/api/orders`).then(res => res.json())
         ]).then(([tablesData, resData, ordersData]) => {
             setTables(tablesData);
             setReservations(Array.isArray(resData) ? resData : []);
@@ -35,7 +35,7 @@ const AdminTables = () => {
     };
 
     const freeTable = (tableId) => {
-        fetch(`http://localhost:3001/api/tables/${tableId}/status`, {
+        fetch(`${import.meta.env.VITE_API_URL}/api/tables/${tableId}/status`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ status: 'free' })

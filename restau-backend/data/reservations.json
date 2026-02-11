@@ -9,5 +9,16 @@
     "status": "confirmed",
     "createdAt": "2026-02-11T21:55:15.575Z",
     "tableId": "7"
+  },
+  {
+    "id": 1770852673856,
+    "name": "Juan",
+    "phone": "3208577840",
+    "date": "2026-02-20",
+    "time": "20:35",
+    "guests": 2,
+    "status": "confirmed",
+    "createdAt": "2026-02-11T23:31:13.856Z",
+    "tableId": "5"
   }
 ]
