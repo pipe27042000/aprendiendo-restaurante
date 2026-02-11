@@ -1,0 +1,25 @@
+[
+  {
+    "items": [
+      {
+        "id": 2,
+        "name": "Hamburguesa Doble",
+        "description": "Doble carne de res 300g, doble queso, bacon crujiente y salsa BBQ.",
+        "price": 18,
+        "category": "Hamburguesas",
+        "image": "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=80",
+        "quantity": 2
+      }
+    ],
+    "total": 36,
+    "customer": {
+      "name": "pipe",
+      "phone": null,
+      "notes": null
+    },
+    "tableId": "2",
+    "id": 1770846696409,
+    "status": "pending",
+    "createdAt": "2026-02-11T21:51:36.409Z"
+  }
+]
