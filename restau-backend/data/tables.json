@@ -3,8 +3,8 @@
     "id": 1,
     "name": "Mesa 1",
     "capacity": 2,
-    "status": "free",
-    "activeOrderId": null
+    "status": "occupied",
+    "activeOrderId": 1770850353263
   },
   {
     "id": 2,
@@ -24,7 +24,7 @@
     "id": 4,
     "name": "Mesa 4",
     "capacity": 4,
-    "status": "free",
+    "status": "occupied",
     "activeOrderId": null
   },
   {

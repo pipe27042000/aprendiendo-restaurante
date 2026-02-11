@@ -28,17 +28,10 @@ const AdminTables = () => {
             if (res) { setModal({ type: 'reservation', data: res }); return; }
         }
         if (table.status === 'occupied') {
-            const order = orders.find(o => o.id == table.activeOrderId);
+            const order = orders.find(o => o.tableId == table.id && o.status !== 'completed' && o.status !== 'cancelled');
             if (order) { setModal({ type: 'order', data: order }); return; }
         }
-        if (table.status === 'free') {
-            const newStatus = 'occupied';
-            fetch(`http://localhost:3001/api/tables/${table.id}/status`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ status: newStatus })
-            }).then(() => fetchData());
-        }
+
     };
 
     const freeTable = (tableId) => {
@@ -104,7 +97,7 @@ const AdminTables = () => {
                         </>)}
                         <div className="flex gap-sm" style={{ marginTop: 'var(--space-lg)' }}>
                             <button className="btn btn-outline" onClick={() => setModal(null)}>Cerrar</button>
-                            <button className="btn btn-primary" onClick={() => freeTable(modal.type === 'reservation' ? modal.data.tableId : tables.find(t => t.activeOrderId == modal.data.id)?.id)}>Liberar Mesa</button>
+                            <button className="btn btn-primary" onClick={() => freeTable(modal.type === 'reservation' ? modal.data.tableId : orders.find(o => o.tableId == modal.data.tableId && o.status !== 'completed' && o.status !== 'cancelled')?.tableId)}>Liberar Mesa</button>
                         </div>
                     </div>
                 </div>

@@ -19,7 +19,39 @@
     },
     "tableId": "2",
     "id": 1770846696409,
-    "status": "pending",
+    "status": "preparing",
     "createdAt": "2026-02-11T21:51:36.409Z"
+  },
+  {
+    "items": [
+      {
+        "id": 7,
+        "name": "Refresco de Cola",
+        "description": "Bebida gasificada 500ml.",
+        "price": 2.5,
+        "category": "Bebidas",
+        "image": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=80",
+        "quantity": 1
+      },
+      {
+        "id": 8,
+        "name": "Jugo de Naranja",
+        "description": "Jugo natural de naranja recién exprimido.",
+        "price": 4,
+        "category": "Bebidas",
+        "image": "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=800&q=80",
+        "quantity": 1
+      }
+    ],
+    "total": 6.5,
+    "customer": {
+      "name": "felipe",
+      "phone": null,
+      "notes": null
+    },
+    "tableId": "1",
+    "id": 1770850353263,
+    "status": "pending",
+    "createdAt": "2026-02-11T22:52:33.263Z"
   }
 ]
